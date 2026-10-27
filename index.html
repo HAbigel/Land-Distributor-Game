@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nevenincs Király Földosztása</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Nevenincs Király Földosztása</h1>
+    </header>
+
+    <main>
+        <section id="main-menu">
+            <h2>Főmenü</h2>
+            <form id="new-game-form" action="">
+                <div>
+                    <label for="player-name">Játékos neve</label>
+                    <input id="player-name" type="text" name="playerName" required autocomplete="playername">
+                </div>
+                <fieldset>
+                    <legend>Nehézségi szint</legend>
+                    <label><input type="radio" name="difficulty" value="easy" checked>Könnyű</label>
+                    <label><input type="radio" name="difficulty" value="medium" checked>Közepes</label>
+                    <label><input type="radio" name="difficulty" value="hard" checked>Nehéz</label>
+                </fieldset>
+                <button type="submit">Játék indítása</button>
+            </form>
+            <nav>
+                <button type="button" id="load-game-button">Mentett játék betöltése</button>
+                <button type="button" id="leaderboard-button">Ranglista</button>
+                <button type="button" id="rules-button">Játékszabályzat</button>
+            </nav>
+            <section id="saved-games-section">
+                <h3>Mentett játékok</h3>
+                <ul id="saved-games-list"></ul>
+            </section>
+            <section id="leaderboard-section">
+                <h3>A király dicsőségkönyve</h3>
+                <label for="leaderboard-difficulty">Szint kiválasztása</label>
+                <select id="leaderboard-difficulty">
+                    <option value="easy">Könnyű</option>
+                    <option value="medium">Közepes</option>
+                    <option value="hard">Nehéz</option>
+                </select>
+                <ol id="leaderboard-list"></ol>
+            </section>
+            <section id="rules-section">
+                <h3>Játékszabályok</h3>
+                <ul>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                </ul>
+            </section>
+        </section>
+
+        <section id="game-screen">
+            <header>
+                <div>
+                    <p>Játékos: <strong id="current-player"></strong></p>
+                    <p>Szint: <strong id="current-level"></strong></p>
+                    <p>Eltelt idő: <time id="game-timer">00:00</time></p>
+                </div>
+                <nav class="game-actions" aria-label="Játékvezérlés">
+                    <button type="button" id="save-game-button">
+                        Játék mentése
+                    </button>
+
+                    <button type="button" id="return-to-menu-button">
+                        Vissza a főmenübe
+                    </button>
+                </nav>
+            </header>
+            <section class="board-section">
+                <div id="game-board" class="game-board"></div>
+            </section>
+            <section class="game-feedback">
+                <ul id="error-list"></ul>
+            </section>
+        </section>
+        
+        <section id="victory-screen">
+            <h2>Sikeres földosztás! Gratulálunk!</h2>
+            <dl>
+                <dt>Játékos</dt>
+                <dd id="victory-player"></dd>
+
+                <dt>Teljesített pálya</dt>
+                <dd id="victory-level"></dd>
+
+                <dt>Elért időeredmény</dt>
+                <dd id="victory-time"></dd>
+            </dl>
+            <button type="button" id="victory-menu-button">
+                Vissza a főmenübe
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Nevenincs király Földosztása</p>
+    </footer>
+    
+</body>
+</html>
