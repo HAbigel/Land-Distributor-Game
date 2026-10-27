@@ -26,7 +26,7 @@
                         <label><input type="radio" name="difficulty" value="medium" checked>Közepes</label>
                         <label><input type="radio" name="difficulty" value="hard" checked>Nehéz</label>
                     </fieldset>
-                    <button type="submit">Játék indítása</button>
+                    <button type="submit" id="start-game-button">Játék indítása</button>
                 </form>
                 <nav>
                     <button type="button" id="load-game-button">Mentett játék betöltése</button>
@@ -34,12 +34,14 @@
                     <button type="button" id="rules-button">Játékszabályzat</button>
                 </nav>
             </section>
-            <section id="saved-games-section">
+            <section id="saved-games-section" hidden>
                 <h3>Mentett játékok</h3>
+                <button type="button" id="return-to-menu-button">Vissza a főmenübe</button>
                 <ul id="saved-games-list"></ul>
             </section>
-            <section id="leaderboard-section">
+            <section id="leaderboard-section" hidden>
                 <h3>A király dicsőségkönyve</h3>
+                <button type="button" id="return-to-menu-button">Vissza a főmenübe</button>
                 <label for="leaderboard-difficulty">Szint kiválasztása</label>
                 <select id="leaderboard-difficulty">
                     <option value="easy">Könnyű</option>
@@ -48,8 +50,9 @@
                 </select>
                 <ol id="leaderboard-list"></ol>
             </section>
-            <section id="rules-section">
+            <section id="rules-section" hidden>
                 <h3>Játékszabályok</h3>
+                <button type="button" id="return-to-menu-button">Vissza a főmenübe</button>
                 <ul>
                     <li></li>
                     <li></li>
@@ -62,7 +65,7 @@
             </section>
         </section>
 
-        <section id="game-screen">
+        <section id="game-screen" hidden>
             <header>
                 <div>
                     <p>Játékos: <strong id="current-player"></strong></p>
@@ -70,13 +73,8 @@
                     <p>Eltelt idő: <time id="game-timer">00:00</time></p>
                 </div>
                 <nav class="game-actions" aria-label="Játékvezérlés">
-                    <button type="button" id="save-game-button">
-                        Játék mentése
-                    </button>
-
-                    <button type="button" id="return-to-menu-button">
-                        Vissza a főmenübe
-                    </button>
+                    <button type="button" id="save-game-button">Játék mentése</button>
+                    <button type="button" id="return-to-menu-button">Vissza a főmenübe</button>
                 </nav>
             </header>
             <section class="board-section">
@@ -87,7 +85,7 @@
             </section>
         </section>
         
-        <section id="victory-screen">
+        <section id="victory-screen" hidden>
             <h2>Sikeres földosztás! Gratulálunk!</h2>
             <dl>
                 <dt>Játékos</dt>
@@ -99,9 +97,7 @@
                 <dt>Elért időeredmény</dt>
                 <dd id="victory-time"></dd>
             </dl>
-            <button type="button" id="victory-menu-button">
-                Vissza a főmenübe
-            </button>
+            <button type="button" id="return-to-menu-button">Vissza a főmenübe</button>
         </section>
 
     </main>
@@ -109,6 +105,7 @@
     <footer>
         <p>Nevenincs király Földosztása</p>
     </footer>
-    
+
+    <script src="src/index.js" type="module"></script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+import { onStartNewGame, onShowLoadGameOptions, onShowRankings, onShowRules, onReturnToMenu } from "./events.js";
+
+const newGameForm = document.querySelector("#new-game-form");
+const loadGameMenuButton = document.querySelector("#load-game-button");
+const leaderboardMenuButton = document.querySelector("#leaderboard-button");
+const rulesMenuButton = document.querySelector("#rules-button");
+const returnToMenuButtons = document.querySelectorAll("#return-to-menu-button");
+
+newGameForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    onStartNewGame();
+});
+loadGameMenuButton.addEventListener("click", onShowLoadGameOptions);
+leaderboardMenuButton.addEventListener("click", onShowRankings);
+rulesMenuButton.addEventListener("click", onShowRules);
+for (const returnToMenuButton of returnToMenuButtons) {
+    returnToMenuButton.addEventListener("click", onReturnToMenu);
+}
+
+

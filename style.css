@@ -7,6 +7,10 @@
     --color-accent: #8b6914;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body{
     background-color: var(--color-background);
     font-family: "Palatino Linotype", "Book Antiqua", serif;
