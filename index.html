@@ -13,25 +13,27 @@
 
     <main>
         <section id="main-menu">
-            <h2>Főmenü</h2>
-            <form id="new-game-form" action="">
-                <div>
-                    <label for="player-name">Játékos neve</label>
-                    <input id="player-name" type="text" name="playerName" required autocomplete="playername">
-                </div>
-                <fieldset>
-                    <legend>Nehézségi szint</legend>
-                    <label><input type="radio" name="difficulty" value="easy" checked>Könnyű</label>
-                    <label><input type="radio" name="difficulty" value="medium" checked>Közepes</label>
-                    <label><input type="radio" name="difficulty" value="hard" checked>Nehéz</label>
-                </fieldset>
-                <button type="submit">Játék indítása</button>
-            </form>
-            <nav>
-                <button type="button" id="load-game-button">Mentett játék betöltése</button>
-                <button type="button" id="leaderboard-button">Ranglista</button>
-                <button type="button" id="rules-button">Játékszabályzat</button>
-            </nav>
+            <section id="menu-home">
+                <h2>Főmenü</h2>
+                <form id="new-game-form" action="">
+                    <div>
+                        <label for="player-name">Játékos neve</label>
+                        <input id="player-name" type="text" name="playerName" required autocomplete="playername">
+                    </div>
+                    <fieldset>
+                        <legend>Nehézségi szint</legend>
+                        <label><input type="radio" name="difficulty" value="easy" checked>Könnyű</label>
+                        <label><input type="radio" name="difficulty" value="medium" checked>Közepes</label>
+                        <label><input type="radio" name="difficulty" value="hard" checked>Nehéz</label>
+                    </fieldset>
+                    <button type="submit">Játék indítása</button>
+                </form>
+                <nav>
+                    <button type="button" id="load-game-button">Mentett játék betöltése</button>
+                    <button type="button" id="leaderboard-button">Ranglista</button>
+                    <button type="button" id="rules-button">Játékszabályzat</button>
+                </nav>
+            </section>
             <section id="saved-games-section">
                 <h3>Mentett játékok</h3>
                 <ul id="saved-games-list"></ul>

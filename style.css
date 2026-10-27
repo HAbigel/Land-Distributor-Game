@@ -1,0 +1,480 @@
+/* #region General */
+:root{
+    --color-background:#202a25;
+    --color-base: #f3e5c0;
+    --color-primary: #3b0a0a;
+    --color-secondary: #d4af37;
+    --color-accent: #8b6914;
+}
+
+body{
+    background-color: var(--color-background);
+    font-family: "Palatino Linotype", "Book Antiqua", serif;
+}
+
+header {
+    text-align: center;
+    color: var(--color-secondary);
+    background-color: var(--color-primary);
+    padding: 20px;
+    border-bottom: 3px solid var(--color-secondary);
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--color-primary);
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+h3 {
+    margin: 0 0 22px;
+    text-align: center;
+    color: var(--color-primary);
+    font-size: 1.7rem;
+    text-shadow: 1px 1px 1px var(--color-secondary);
+}
+
+#main-menu section {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    display: grid;
+
+    background: #f3e5c0;
+    border: 4px solid #8b6914;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px #0005;
+}
+
+button {
+    background: linear-gradient(#e6c766, #b8912e);
+    color: var(--color-primary);
+    border: 2px solid #8b6914;
+    border-radius: 6px;
+    font-family: "Palatino Linotype", serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: linear-gradient(#fff1b8, #e6c766);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px #0006;
+    border-color: #fff0a0;
+    color: #721515;
+}
+
+button:focus-visible {
+    outline: 3px solid #e6c766;
+    outline-offset: 3px;
+}
+
+/* #endregion General */
+/*--------------------------------------------------------------------------------*/
+/* #region HOME MENU */
+#menu-home{
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+
+/* Separate form and navigation boxes */
+#menu-home form,
+#menu-home nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: 25px;
+
+    background: var(--color-primary);
+    border: 2px solid #c9a646;
+    border-radius: 10px;
+    box-shadow: inset 0 0 12px #0005;
+}
+
+#menu-home nav button,
+#menu-home form button {
+    padding: 13px 18px;
+    font-size: 1rem;
+}
+
+#menu-home nav button:focus-visible,
+#menu-home form button:focus-visible {
+    outline: 3px solid #fff1b8;
+    outline-offset: 4px;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+    #menu-home {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    #menu-home h2 {
+        grid-column: 1;
+    }
+}
+
+
+/* FORM */
+
+/* Form layout */
+#new-game-form {
+    color: #f3e5c0;
+}
+
+/* Player name label */
+#new-game-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#new-game-form label,
+#new-game-form legend {
+    color: #e6c766;
+    font-weight: bold;
+}
+
+/* Text input */
+#player-name {
+    padding: 11px 12px;
+    background: #f3e5c0;
+    color: var(--color-primary);
+    border: 2px solid #c9a646;
+    border-radius: 5px;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#player-name:focus {
+    border-color: #fff1b8;
+    box-shadow: 0 0 8px #e6c76699;
+}
+
+/* Difficulty box */
+#new-game-form fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #c9a646;
+    border-radius: 6px;
+}
+
+#new-game-form legend {
+    padding: 0 8px;
+}
+
+/* Difficulty options */
+#new-game-form fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f3e5c0;
+    cursor: pointer;
+}
+
+/* Custom gold radio buttons */
+#new-game-form input[type="radio"] {
+    accent-color: #e6c766;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+/* Start button spacing */
+#new-game-form button {
+    margin-top: 5px;
+}
+/* #endregion HOME MENU */
+/*--------------------------------------------------------------------------------*/
+/* #region LEADERBOARD */
+
+/* Leaderboard panel */
+#leaderboard-section {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 28px;
+    color: var(--color-primary);
+
+    background: linear-gradient(145deg, #fff3cf, #e8d19b);
+    border: 4px double #b8912e;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px #0004;
+}
+
+/* Difficulty label and selector */
+#leaderboard-section label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+#leaderboard-difficulty {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 22px;
+    background: #fff7df;
+    color: var(--color-primary);
+    border: 2px solid #b8912e;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#leaderboard-difficulty:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+/* Ranking list */
+#leaderboard-list {
+    margin: 0;
+    padding-left: 42px;
+    background: #fff7df;
+    border: 1px solid #c9a646;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Individual entries */
+#leaderboard-list li {
+    padding: 13px 12px;
+    color: var(--color-primary);
+    font-weight: bold;
+    border-bottom: 1px solid #e1cf9d;
+    transition: background-color 0.2s ease;
+}
+
+#leaderboard-list li:last-child {
+    border-bottom: none;
+}
+
+#leaderboard-list li:hover {
+    background: #f3e5c0;
+}
+
+/* Gold ranking numbers */
+#leaderboard-list li::marker {
+    color: #8b6914;
+    font-weight: bold;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    #leaderboard-section {
+        margin: 20px 12px;
+        padding: 20px 16px;
+    }
+
+    #leaderboard-section h3 {
+        font-size: 1.4rem;
+    }
+}
+
+/* #endregion LEADERBOARD */
+/*--------------------------------------------------------------------------------*/
+/* #region GAME */
+/* Game header layout */
+#game-screen > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 15px 25px;
+    background: var(--color-primary);
+    border-bottom: 3px solid var(--color-secondary);
+}
+
+/* Compact, bold metadata */
+#game-screen > header > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+#game-screen > header p {
+    margin: 0;
+    color: #f3e5c0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+#game-screen > header strong,
+#game-timer {
+    color: #e6c766;
+    font-weight: 800;
+}
+
+/* Controls in the top-right corner */
+#game-screen .game-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+/* Royal buttons */
+#game-screen .game-actions button {
+    padding: 10px 15px;
+}
+
+/* Responsive layout */
+@media (max-width: 650px) {
+    #game-screen > header {
+        flex-direction: column;
+    }
+
+    #game-screen .game-actions {
+        margin-left: 0;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}
+/* #endregion GAME */
+/*--------------------------------------------------------------------------------*/
+/* #region WINNING */
+/* Victory screen */
+#victory-screen {
+    max-width: 650px;
+    max-height: 700px;
+    margin: 40px auto;
+    padding: 35px;
+    text-align: center;
+    color: var(--color-primary);
+
+    background: linear-gradient(145deg, #fff3cf, #e8d19b);
+    border: 4px double #b8912e;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px #0005;
+}
+
+/* Victory heading */
+#victory-screen h2 {
+    margin: 0 0 30px;
+    color: var(--color-primary);
+    font-size: 2rem;
+    text-shadow: 1px 1px 1px var(--color-secondary);
+}
+
+/* Results layout */
+#victory-screen dl {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 0;
+    margin: 0 0 30px;
+    text-align: left;
+    border: 1px solid #b8912e;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Result labels */
+#victory-screen dt {
+    padding: 14px 16px;
+    background: var(--color-primary);
+    color: #e6c766;
+    font-weight: bold;
+    border-bottom: 1px solid #b8912e;
+}
+
+/* Result values */
+#victory-screen dd {
+    margin: 0;
+    padding: 14px 16px;
+    background: #fff7df;
+    color: var(--color-primary);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid #d8c18a;
+}
+
+/* Remove bottom borders on final row */
+#victory-screen dt:nth-last-of-type(1),
+#victory-screen dd:last-of-type {
+    border-bottom: none;
+}
+
+/* Return to menu button */
+#victory-menu-button {
+    padding: 13px 24px;
+    font-size: 1rem;
+}
+
+/* Hover effect */
+#victory-menu-button:hover {
+    border-color: var(--color-primary);
+}
+
+/* Keyboard accessibility */
+#victory-menu-button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    #victory-screen {
+        margin: 20px 12px;
+        padding: 22px 16px;
+    }
+
+    #victory-screen h2 {
+        font-size: 1.6rem;
+    }
+
+    #victory-screen dl {
+        grid-template-columns: 1fr;
+    }
+
+    #victory-screen dt {
+        padding-bottom: 5px;
+        border-bottom: none;
+    }
+
+    #victory-screen dd {
+        padding-top: 5px;
+    }
+}
+
+/* #endregion WINNING */
+/*--------------------------------------------------------------------------------*/
+
+/*--------------------------------------------------------------------------------*/
+/* #region FOOTER */
+body > footer {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    background: var(--color-primary);
+    color: #e6c766;
+    border-top: 3px solid var(--color-secondary);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    box-shadow: 0 -4px 12px #0002;
+}
+
+body > footer p {
+    margin: 0;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px #000;
+}
+/* #endregion FOOTER */
+/*--------------------------------------------------------------------------------*/
