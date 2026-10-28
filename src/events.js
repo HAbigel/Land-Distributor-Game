@@ -1,4 +1,4 @@
-import { switchToSection } from "./render.js"
+import { renderLeaderBoard, switchToSection } from "./render.js"
 
 export function onStartNewGame(){
     switchToSection("#game-screen")
@@ -9,7 +9,8 @@ export function onShowLoadGameOptions(){
 }
 
 export function onShowRankings(){
-    switchToSection("#leaderboard-section")
+    switchToSection("#leaderboard-section");
+    renderLeaderBoard();
 }
 
 export function onShowRules(){

@@ -1,5 +1,7 @@
 import { onStartNewGame, onShowLoadGameOptions, onShowRankings, onShowRules, onReturnToMenu } from "./events.js";
+import { renderLeaderBoard } from "./render.js";
 
+// MENU-HOME
 const newGameForm = document.querySelector("#new-game-form");
 const loadGameMenuButton = document.querySelector("#load-game-button");
 const leaderboardMenuButton = document.querySelector("#leaderboard-button");
@@ -17,4 +19,8 @@ for (const returnToMenuButton of returnToMenuButtons) {
     returnToMenuButton.addEventListener("click", onReturnToMenu);
 }
 
+// LEADERBOARD
+const leaderboardLevelElement = document.querySelector("#leaderboard-difficulty");
+leaderboardLevelElement.addEventListener("change", renderLeaderBoard);
 
+//
