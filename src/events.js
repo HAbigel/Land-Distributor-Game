@@ -1,7 +1,7 @@
-import { renderLeaderboard, switchToSection, renderGame, renderBoard, renderTime } from "./render.js"
+import { renderLeaderboard, switchToSection, renderGame, renderBoard, renderTime, renderSavedGames } from "./render.js"
 import { createBaseGameState, SaveGame } from "./game.js";
-import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, startTimer, stopTimer } from "./state.js";
-import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
+import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, startTimer, stopTimer, elapsedSeconds } from "./state.js";
+// import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
 
 
 export function onStartNewGame(playerName, level){
@@ -14,6 +14,7 @@ export function onStartNewGame(playerName, level){
 
 export function onShowLoadGameOptions(){
     switchToSection("#saved-games-section");
+    renderSavedGames();
 }
 
 export function onShowRankings(){
@@ -67,11 +68,10 @@ export function onCellClicked(event){
 export function onTimerTick(){
     incrementElapsedSeconds();
     const timerElement = document.querySelector("#game-timer");
-    timerElement.innerHTML = renderTime();
+    timerElement.innerHTML = renderTime(elapsedSeconds);
 }
 
 export function onSaveGame(){
-    stopTimer();
     SaveGame();
     onReturnToMenu();
 }

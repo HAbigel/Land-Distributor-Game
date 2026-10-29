@@ -6,7 +6,6 @@ export let houseHabitants = [];
 export let playerName = "";
 export let level = null;
 export let elapsedSeconds = 0;
-export let isCompleted = false;
 let timer = null;
 
 
@@ -17,7 +16,6 @@ export function setup(gameState){
     playerName = gameState.playerName;
     level = gameState.level;
     elapsedSeconds = gameState.elapsedSeconds;
-    isCompleted = gameState.isCompleted;
 }
 
 export function toggleWall(row, col){

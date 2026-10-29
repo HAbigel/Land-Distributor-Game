@@ -1,4 +1,4 @@
-import { onStartNewGame, onShowLoadGameOptions, onShowRankings, onShowRules, onReturnToMenu, onCellClicked } from "./events.js";
+import { onStartNewGame, onShowLoadGameOptions, onShowRankings, onShowRules, onReturnToMenu, onCellClicked, onSaveGame } from "./events.js";
 import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
 import { renderLeaderboard } from "./render.js";
 
@@ -37,3 +37,6 @@ boardElement.addEventListener("mousedown", onCellClicked);
 boardElement.addEventListener("contextmenu", event => {
     event.preventDefault();
 });
+
+const saveGameButtonElement = document.querySelector("#save-game-button");
+saveGameButtonElement.addEventListener("click", onSaveGame);
