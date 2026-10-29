@@ -1,11 +1,14 @@
-import { renderLeaderBoard, switchToSection } from "./render.js"
-import { startGame, createBaseGameState } from "./game.js";
+import { renderLeaderboard, switchToSection, renderGame, renderBoard, renderTime } from "./render.js"
+import { createBaseGameState } from "./game.js";
+import { setup, toggleTerritory, toggleWall, board, houseHabitants } from "./state.js";
+import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
 
 
 export function onStartNewGame(playerName, level){
     switchToSection("#game-screen");
     const gameState = createBaseGameState(playerName, level);
-    startGame(gameState);
+    setup(gameState);
+    renderGame(gameState);
 }
 
 export function onShowLoadGameOptions(){
@@ -14,7 +17,7 @@ export function onShowLoadGameOptions(){
 
 export function onShowRankings(){
     switchToSection("#leaderboard-section");
-    renderLeaderBoard();
+    renderLeaderboard();
 }
 
 export function onShowRules(){
@@ -27,6 +30,35 @@ export function onReturnToMenu(){
 
 export function onLoadGame(gameState){
     switchToSection("#game-screen");
-    startGame(gameState);
+    setup(gameState);
+    renderGame(gameState);
+}
+
+// game
+export function onCellClicked(event){
+    if(!event.target.closest("div.cell")) { 
+        return ;
+    }
+    const cellElement = event.target.closest("div.cell");
+    if (cellElement.classList.contains("house")) {
+        return;
+    }
+    const boardElement = event.target.closest("#board-section");
+    const BoardSize = Math.sqrt(Array.from(boardElement.children).length);
+    const cellIndex = Array.from(boardElement.children).indexOf(cellElement);
+    const cols = board[0].length;
+    const row = Math.floor(cellIndex / cols);
+    const col = cellIndex % cols;
+
+    if (event.button === 2){
+        event.preventDefault();
+        toggleTerritory(row, col);
+    }
+
+    if (event.button === 0){
+        toggleWall(row, col);
+    }
+    
+    boardElement.innerHTML = renderBoard(board, houseHabitants);
 }
 

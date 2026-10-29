@@ -145,7 +145,7 @@ p{
 
 .cell.house{
   color: var(--color-background);
-  background-image: url("images/HOUSE4.png");
+  background-image: url("images/HOUSE.png");
 }
 
 .cell.wall {
