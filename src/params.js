@@ -11,6 +11,13 @@ export const LEVEL_NAMES = Object.freeze({
     hard: "Nehéz",
 });
 
+export const DIRECTIONS = [
+    [-1, 0],
+    [1, 0],
+    [0, -1],
+    [0, 1],
+];
+
 export const LEVEL_MAPS = {
     easy: {
         rows: 5,

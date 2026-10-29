@@ -1,4 +1,4 @@
-import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
+import { CellState, LEVEL_NAMES, LEVEL_MAPS, DIRECTIONS } from "./params.js";
 import { onTimerTick } from "./events.js";
 
 export let board = []
@@ -9,7 +9,6 @@ export let elapsedSeconds = 0;
 
 
 export function setup(gameState){
-    console.log(gameState);
     board = gameState.board;
     houseHabitants = gameState.houseHabitants;
     playerName = gameState.playerName;
@@ -39,6 +38,62 @@ export function toggleTerritory(row, col){
 
 export function incrementElapsedSeconds() {
     elapsedSeconds++;
+}
+
+export function getComponents(condition) {
+    const rows = board.length;
+    const cols = board[0]?.length;
+    const visited = Array.from(
+        { length: rows },
+        () => Array(cols).fill(false)
+    );
+    const components = [];
+
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            if (visited[r][c] || !condition(board[r][c])) {
+                continue;
+            }
+
+            const component = [];
+            const queue = [[r, c]];
+            visited[r][c] = true;
+
+            for (let i = 0; i < queue.length; i++) {
+                const [row, col] = queue[i];
+                component.push({row, col});
+
+                for (const [neighbourRow, neighbourCol] of getNeighbors(row, col)) {
+                    if (
+                        !visited[neighbourRow][neighbourCol] &&
+                        condition(board[neighbourRow][neighbourCol])
+                    ) {
+                        visited[neighbourRow][neighbourCol] = true;
+                        queue.push([neighbourRow, neighbourCol]);
+                    }
+                }
+            }
+
+            components.push(component);
+        }
+    }
+
+    return components;
+}
+
+function getNeighbors(row, col) {
+    return DIRECTIONS
+        .map(([dr, dc]) => [row + dr, col + dc])
+        .filter(([r, c]) => inBounds(board, r, c));
+}
+
+function inBounds(board, row, col) {
+    return (
+        row >= 0 &&
+        row < board.length &&
+        col >= 0 &&
+        col < board[0].length
+    );
 }
 
 function BuildWall(row, col){

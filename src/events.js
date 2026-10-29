@@ -5,6 +5,7 @@ import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementEla
 
 
 let timer = null;
+
 export function startTimer(){
     if (timer !== null){
         return;
@@ -28,13 +29,13 @@ export function onStartNewGame(playerName, level){
 export function onShowLoadGameOptions(){
     switchToSection("#saved-games-section");
     renderSavedGames();
-    const container = document.querySelector("#saved-games-list");
-    container.addEventListener("click", event => {
+    const savedGamesContainer = document.querySelector("#saved-games-list");
+    savedGamesContainer.addEventListener("click", event => {
         const card = event.target.closest("#saved-game");
         if (!card) {
             return
         }
-        if (!container.contains(card)) {
+        if (!savedGamesContainer.contains(card)) {
             return
         }
 

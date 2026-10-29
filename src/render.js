@@ -2,6 +2,7 @@ import { loadLeaderboard } from "./leaderboard.js";
 import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
 import { elapsedSeconds } from "./state.js";
 import { LoadSavedGames } from "./game.js";
+import { checkIllegalStates } from "./warnings.js";
 
 // SECTIONS
 export function switchToSection(sectionId){
@@ -47,14 +48,8 @@ export function renderGame(gameState){
         "--cols",
         gameState.board[0].length
     );
+    
     boardElement.innerHTML = renderBoard(gameState.board, gameState.houseHabitants);
-}
-
-export function renderBoard(board, houseHabitants) {
-    return board
-        .map((row, rowIndex) => row.map((cell, colIndex) =>
-            renderCell(cell, rowIndex, colIndex, houseHabitants)).join("")
-        ).join("");
 }
 
 export function renderTime(elapsedSeconds){
@@ -64,9 +59,20 @@ export function renderTime(elapsedSeconds){
     return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-function renderCell(cell, row, col, houseHabitants) {
+export function renderBoard(board, houseHabitants) {
+    const illegalCells = checkIllegalStates(board, houseHabitants);
+    return board
+        .map((row, rowIndex) => row.map((cell, colIndex) =>
+            renderCell(cell, rowIndex, colIndex, houseHabitants, illegalCells)).join("")
+        ).join("");
+}
+
+function renderCell(cell, row, col, houseHabitants, illegalCells) {
     const classes = ["cell"];
     const coordinates = `data-row="${row}" data-col="${col}"`;
+    if (illegalCells[row][col] === 1) {
+        classes.push("warning");
+    }
     if (cell === CellState.HOUSE) {
         classes.push("territory", "house");
         const habitants = houseHabitants[row][col];
