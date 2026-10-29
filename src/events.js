@@ -1,11 +1,15 @@
 import { renderLeaderBoard, switchToSection } from "./render.js"
+import { startGame, createBaseGameState } from "./game.js";
 
-export function onStartNewGame(){
-    switchToSection("#game-screen")
+
+export function onStartNewGame(playerName, level){
+    switchToSection("#game-screen");
+    const gameState = createBaseGameState(playerName, level);
+    startGame(gameState);
 }
 
 export function onShowLoadGameOptions(){
-    switchToSection("#saved-games-section")
+    switchToSection("#saved-games-section");
 }
 
 export function onShowRankings(){
@@ -14,9 +18,15 @@ export function onShowRankings(){
 }
 
 export function onShowRules(){
-    switchToSection("#rules-section")
+    switchToSection("#rules-section");
 }
 
 export function onReturnToMenu(){
-    switchToSection("#menu-home")
+    switchToSection("#menu-home");
 }
+
+export function onLoadGame(gameState){
+    switchToSection("#game-screen");
+    startGame(gameState);
+}
+
