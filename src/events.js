@@ -1,5 +1,5 @@
 import { renderLeaderboard, switchToSection, renderGame, renderBoard, renderTime } from "./render.js"
-import { createBaseGameState } from "./game.js";
+import { createBaseGameState, SaveGame } from "./game.js";
 import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, startTimer, stopTimer } from "./state.js";
 import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
 
@@ -68,4 +68,10 @@ export function onTimerTick(){
     incrementElapsedSeconds();
     const timerElement = document.querySelector("#game-timer");
     timerElement.innerHTML = renderTime();
+}
+
+export function onSaveGame(){
+    stopTimer();
+    SaveGame();
+    onReturnToMenu();
 }

@@ -1,4 +1,5 @@
 import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
+import { board, houseHabitants, playerName, level, elapsedSeconds } from "./state.js";
 
 export function createBaseGameState(playerName, level) {
     const { rows, cols, houses } = LEVEL_MAPS[level];
@@ -24,6 +25,31 @@ export function createBaseGameState(playerName, level) {
         playerName,
         level,
         elapsedSeconds: 0,
-        isCompleted: false
     };
+}
+
+export function LoadSavedGames(){
+    const savedData = localStorage.getItem(
+        "savedGames"
+    );
+
+    if (savedData === null) {
+        return [];
+    }
+
+    const savedGames = JSON.parse(savedData);
+    return Array.isArray(savedGames) ? savedGames : [];
+}
+
+export function SaveGame(){
+    const savedGames = LoadSavedGames();
+    const currentGame = {
+        board,
+        houseHabitants,
+        playerName,
+        level,
+        elapsedSeconds,
+    }
+    savedGames.push(currentGame);
+    localStorage.setItem("savedGames", JSON.stringify(savedGames));
 }

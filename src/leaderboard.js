@@ -27,5 +27,5 @@ export function saveLeaderboardResult(playerName, level, elapsedSeconds){
     };
     leaderboard.push(newResult);
     leaderboard.sort((a, b) => a.elapsedSeconds - b.elapsedSeconds);
-    localStorage.setItem(level, JSON.stringify(LEADERBOARD_KEYS[level]));
+    localStorage.setItem(LEADERBOARD_KEYS[level], JSON.stringify(leaderboard));
 }
