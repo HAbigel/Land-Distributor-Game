@@ -1,8 +1,21 @@
 import { renderLeaderboard, switchToSection, renderGame, renderBoard, renderTime, renderSavedGames } from "./render.js"
-import { createBaseGameState, SaveGame } from "./game.js";
-import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, startTimer, stopTimer, elapsedSeconds } from "./state.js";
+import { createBaseGameState, SaveGame, LoadSavedGames } from "./game.js";
+import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, elapsedSeconds } from "./state.js";
 // import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
 
+
+let timer = null;
+export function startTimer(){
+    if (timer !== null){
+        return;
+    }
+    timer = setInterval(onTimerTick, 1000);
+}
+
+export function stopTimer(){
+    clearInterval(timer);
+    timer = null;
+}
 
 export function onStartNewGame(playerName, level){
     switchToSection("#game-screen");
@@ -15,6 +28,24 @@ export function onStartNewGame(playerName, level){
 export function onShowLoadGameOptions(){
     switchToSection("#saved-games-section");
     renderSavedGames();
+    const container = document.querySelector("#saved-games-list");
+    container.addEventListener("click", event => {
+        const card = event.target.closest("#saved-game");
+        if (!card) {
+            return
+        }
+        if (!container.contains(card)) {
+            return
+        }
+
+        const savedGames = LoadSavedGames();
+        const index = Number(card.dataset.index);
+        const game = savedGames[index];
+        console.log(game)
+        if (game) {
+            onLoadGame(game);
+        }
+    });
 }
 
 export function onShowRankings(){
@@ -31,10 +62,19 @@ export function onReturnToMenu(){
     switchToSection("#menu-home");
 }
 
-export function onLoadGame(gameState){
+export function onLoadGame(game){
+    stopTimer();
     switchToSection("#game-screen");
+    const gameState = {
+        board : game.board,
+        houseHabitants : game.houseHabitants,
+        playerName : game.playerName,
+        level : game.level,
+        elapsedSeconds : game.elapsedSeconds,
+    }
     setup(gameState);
     renderGame(gameState);
+    startTimer();
 }
 
 // game
@@ -47,11 +87,8 @@ export function onCellClicked(event){
         return;
     }
     const boardElement = event.target.closest("#board-section");
-    const BoardSize = Math.sqrt(Array.from(boardElement.children).length);
-    const cellIndex = Array.from(boardElement.children).indexOf(cellElement);
-    const cols = board[0].length;
-    const row = Math.floor(cellIndex / cols);
-    const col = cellIndex % cols;
+    const row = Number(cellElement.dataset.row);
+    const col = Number(cellElement.dataset.col);
 
     if (event.button === 2){
         event.preventDefault();

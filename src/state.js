@@ -6,12 +6,11 @@ export let houseHabitants = [];
 export let playerName = "";
 export let level = null;
 export let elapsedSeconds = 0;
-let timer = null;
 
 
 export function setup(gameState){
     console.log(gameState);
-    board = gameState.cells;
+    board = gameState.board;
     houseHabitants = gameState.houseHabitants;
     playerName = gameState.playerName;
     level = gameState.level;
@@ -36,18 +35,6 @@ export function toggleTerritory(row, col){
     else{
         MarkTerritory(row, col);
     }
-}
-
-export function startTimer(){
-    if (timer !== null){
-        return;
-    }
-    timer = setInterval(onTimerTick, 1000);
-}
-
-export function stopTimer(){
-    clearInterval(timer);
-    timer = null;
 }
 
 export function incrementElapsedSeconds() {

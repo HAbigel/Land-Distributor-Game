@@ -4,7 +4,7 @@ import { board, houseHabitants, playerName, level, elapsedSeconds } from "./stat
 export function createBaseGameState(playerName, level) {
     const { rows, cols, houses } = LEVEL_MAPS[level];
 
-    const cells = Array.from(
+    const board = Array.from(
         { length: rows },
         () => Array(cols).fill(CellState.EMPTY)
     );
@@ -15,12 +15,12 @@ export function createBaseGameState(playerName, level) {
     );
 
     for (const house of houses) {
-        cells[house.row][house.col] = CellState.HOUSE;
+        board[house.row][house.col] = CellState.HOUSE;
         houseHabitants[house.row][house.col] = house.habitants;
     }
 
     return {
-        cells,
+        board,
         houseHabitants,
         playerName,
         level,

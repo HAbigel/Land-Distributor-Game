@@ -43,16 +43,15 @@ export function renderGame(gameState){
     levelNameElement.innerHTML = LEVEL_NAMES[gameState.level];
     timerElement.innerHTML = renderTime(elapsedSeconds);
 
-    //boardElement.style.gridTemplateColumns =`repeat(${gameState.cells[0].length}, 50px)`;
     boardElement.style.setProperty(
         "--cols",
-        gameState.cells[0].length
+        gameState.board[0].length
     );
-    boardElement.innerHTML = renderBoard(gameState.cells, gameState.houseHabitants);
+    boardElement.innerHTML = renderBoard(gameState.board, gameState.houseHabitants);
 }
 
-export function renderBoard(cells, houseHabitants) {
-    return cells
+export function renderBoard(board, houseHabitants) {
+    return board
         .map((row, rowIndex) => row.map((cell, colIndex) =>
             renderCell(cell, rowIndex, colIndex, houseHabitants)).join("")
         ).join("");
