@@ -1,5 +1,6 @@
 import { loadLeaderboard } from "./leaderboard.js";
 import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
+import { elapsedSeconds } from "./state.js";
 
 // SECTIONS
 export function switchToSection(sectionId){
@@ -39,7 +40,7 @@ export function renderGame(gameState){
 
     playerNameElement.innerHTML = gameState.playerName;
     levelNameElement.innerHTML = LEVEL_NAMES[gameState.level];
-    timerElement.innerHTML = gameState.elapsedSeconds;
+    timerElement.innerHTML = renderTime();
 
     //boardElement.style.gridTemplateColumns =`repeat(${gameState.cells[0].length}, 50px)`;
     boardElement.style.setProperty(
@@ -56,16 +57,18 @@ export function renderBoard(cells, houseHabitants) {
         ).join("");
 }
 
-export function renderTime(elapsedSeconds){
-
+export function renderTime(){
+    console.log("Elapsed seconds:", elapsedSeconds);
+    const timeElement = document.querySelector("#game-timer");
+    const minutes = Math.floor(elapsedSeconds / 60);
+    const seconds = elapsedSeconds % 60;
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
 function renderCell(cell, row, col, houseHabitants) {
     const classes = ["cell"];
     const coordinates = `data-row="${row}" data-col="${col}"`;
     if (cell === CellState.HOUSE) {
-        console.log({ row, col, houseHabitants });
-        console.log("Current row:", houseHabitants?.[row]);
         classes.push("territory", "house");
         const habitants = houseHabitants[row][col];
         return `<div class="${classes.join(" ")}" ${coordinates}>${habitants}</div>`;

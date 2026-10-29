@@ -1,6 +1,6 @@
 import { renderLeaderboard, switchToSection, renderGame, renderBoard, renderTime } from "./render.js"
 import { createBaseGameState } from "./game.js";
-import { setup, toggleTerritory, toggleWall, board, houseHabitants } from "./state.js";
+import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, startTimer, stopTimer } from "./state.js";
 import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
 
 
@@ -9,6 +9,7 @@ export function onStartNewGame(playerName, level){
     const gameState = createBaseGameState(playerName, level);
     setup(gameState);
     renderGame(gameState);
+    startTimer();
 }
 
 export function onShowLoadGameOptions(){
@@ -25,6 +26,7 @@ export function onShowRules(){
 }
 
 export function onReturnToMenu(){
+    stopTimer();
     switchToSection("#menu-home");
 }
 
@@ -62,3 +64,8 @@ export function onCellClicked(event){
     boardElement.innerHTML = renderBoard(board, houseHabitants);
 }
 
+export function onTimerTick(){
+    incrementElapsedSeconds();
+    const timerElement = document.querySelector("#game-timer");
+    timerElement.innerHTML = renderTime();
+}
