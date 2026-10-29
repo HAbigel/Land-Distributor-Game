@@ -1,5 +1,5 @@
 import { loadLeaderboard } from "./leaderboard.js";
-import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
+import { CellState, LEVEL_NAMES } from "./params.js";
 import { elapsedSeconds } from "./state.js";
 import { LoadSavedGames } from "./game.js";
 import { checkIllegalStates } from "./warnings.js";

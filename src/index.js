@@ -1,6 +1,4 @@
 import { onStartNewGame, onShowLoadGameOptions, onShowRankings, onShowRules, onReturnToMenu, onCellClicked, onSaveGame } from "./events.js";
-import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
-import { renderLeaderboard } from "./render.js";
 
 // MENU-HOME
 const newGameForm = document.querySelector("#new-game-form");
@@ -14,10 +12,6 @@ newGameForm.addEventListener("submit", (event) => {
     const formData = new FormData(newGameForm);
     const playerName = formData.get("playerName");
     const level = formData.get("difficulty");
-
-    console.log("Player name:", playerName);
-    console.log("Difficulty:", level);
-
     onStartNewGame(playerName, level);
 });
 loadGameMenuButton.addEventListener("click", onShowLoadGameOptions);
@@ -29,7 +23,7 @@ for (const returnToMenuButton of returnToMenuButtons) {
 
 // LEADERBOARD
 const leaderboardLevelElement = document.querySelector("#leaderboard-difficulty");
-leaderboardLevelElement.addEventListener("change", renderLeaderboard);
+leaderboardLevelElement.addEventListener("change", onShowRankings);
 
 // GAME
 const boardElement = document.querySelector("#board-section");

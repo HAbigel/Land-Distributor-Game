@@ -1,5 +1,4 @@
-import { CellState, LEVEL_NAMES, LEVEL_MAPS, DIRECTIONS } from "./params.js";
-import { onTimerTick } from "./events.js";
+import { CellState, DIRECTIONS } from "./params.js";
 import { checkIllegalStates } from "./warnings.js";
 
 export let board = []
