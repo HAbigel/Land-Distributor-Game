@@ -1,5 +1,5 @@
 import { CellState } from "./params.js";
-import { getComponents } from "./state.js";
+import { getComponents, isTerritory, isWall } from "./state.js";
 
 export function checkIllegalStates(board, houseHabitants){
     const rows = board.length;
@@ -77,12 +77,3 @@ function housesOfBlock(territoryBlock, board, houseHabitants){
         }))
     };
 }
-
-function isWall(cell){
-    return (cell === CellState.WALL)
-}
-
-function isTerritory(cell){
-    return (cell === CellState.TERRITORY || cell === CellState.HOUSE)
-}
-

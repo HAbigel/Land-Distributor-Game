@@ -1,5 +1,6 @@
 import { CellState, LEVEL_NAMES, LEVEL_MAPS, DIRECTIONS } from "./params.js";
 import { onTimerTick } from "./events.js";
+import { checkIllegalStates } from "./warnings.js";
 
 export let board = []
 export let houseHabitants = [];
@@ -16,9 +17,31 @@ export function setup(gameState){
     elapsedSeconds = gameState.elapsedSeconds;
 }
 
+export function isGameWon() {
+    if (board.some(row => row.some(cell => cell === CellState.EMPTY))) {
+        return false;
+    }
+
+    const illegalCells = checkIllegalStates(board, houseHabitants);
+    if (illegalCells.flat().some(legalState => legalState === 1)){
+        return false;
+    }
+
+    const wallBlocks = getComponents(isWall);
+    if (wallBlocks.length > 1) {
+        return false;
+    }
+
+    return true;
+}
+
+export function getWinnersData(){
+    return {playerName, level, elapsedSeconds}
+}
+
 export function toggleWall(row, col){
     const cell = board[row][col];
-    if (cell === CellState.WALL) {
+    if (isWall(cell)) {
         DestroyWall(row, col);
     }
     else{
@@ -28,12 +51,20 @@ export function toggleWall(row, col){
 
 export function toggleTerritory(row, col){
     const cell = board[row][col];
-    if (cell === CellState.TERRITORY) {
+    if (isTerritory(cell)) {
         UnmarkTerritory(row, col);
     }
     else{
         MarkTerritory(row, col);
     }
+}
+
+export function isWall(cell){
+    return (cell === CellState.WALL)
+}
+
+export function isTerritory(cell){
+    return (cell === CellState.TERRITORY || cell === CellState.HOUSE)
 }
 
 export function incrementElapsedSeconds() {
@@ -130,3 +161,4 @@ function setCellState(row, col, newState) {
     board[row][col] = newState;
     return true;
 }
+

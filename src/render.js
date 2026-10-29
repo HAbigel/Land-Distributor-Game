@@ -25,10 +25,9 @@ export function renderLeaderboard(){
     for (const result of leaderboard) {
         const item = document.createElement("li");
         item.textContent =
-            `${newResult.playerName} — ` +
-            `${newResult.level} — ` +
-            `${Math.floor(newResult.elapsedSeconds / 60)}:` +
-            `${String(newResult.elapsedSeconds % 60).padStart(2, "0")}`;
+            `${result.playerName} — ` +
+            `${LEVEL_NAMES[result.level]} — ` +
+            renderTime(result.elapsedSeconds);
             leaderboardList.append(item);
     }
 }
@@ -125,4 +124,14 @@ export function renderSavedGames() {
 
         container.appendChild(card);
     });
+}
+
+// VICTORY
+export function renderVictory(playerName, level, elapsedSeconds){
+    const winnerNameElement = document.querySelector("#victory-player");
+    const winnerLevelElement = document.querySelector("#victory-level");
+    const winnerTimeElement = document.querySelector("#victory-time");
+    winnerNameElement.innerHTML = playerName;
+    winnerLevelElement.innerHTML = LEVEL_NAMES[level];
+    winnerTimeElement.innerHTML = renderTime(elapsedSeconds);
 }

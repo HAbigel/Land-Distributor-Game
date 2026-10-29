@@ -1,6 +1,7 @@
-import { renderLeaderboard, switchToSection, renderGame, renderBoard, renderTime, renderSavedGames } from "./render.js"
+import { renderLeaderboard, switchToSection, renderGame, renderBoard, renderTime, renderSavedGames, renderVictory } from "./render.js"
 import { createBaseGameState, SaveGame, LoadSavedGames } from "./game.js";
-import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, elapsedSeconds } from "./state.js";
+import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, elapsedSeconds, isGameWon, getWinnersData, playerName, level } from "./state.js";
+import { saveLeaderboardResult } from "./leaderboard.js";
 // import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
 
 
@@ -101,6 +102,10 @@ export function onCellClicked(event){
     }
     
     boardElement.innerHTML = renderBoard(board, houseHabitants);
+    const gameWon = isGameWon();
+    if (gameWon){
+        OnGameWon();
+    }
 }
 
 export function onTimerTick(){
@@ -112,4 +117,12 @@ export function onTimerTick(){
 export function onSaveGame(){
     SaveGame();
     onReturnToMenu();
+}
+
+function OnGameWon(){
+    const {playerName, level, elapsedSeconds} = getWinnersData();
+    stopTimer();
+    saveLeaderboardResult(playerName, level, elapsedSeconds);
+    switchToSection("#victory-screen");
+    renderVictory(playerName, level, elapsedSeconds);
 }
