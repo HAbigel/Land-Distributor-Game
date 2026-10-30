@@ -67,6 +67,9 @@ export function getWinnersData(){
 }
 
 export function toggleWall(row, col, desiredCellState){
+    if (isTerritory(board[row][col])){
+        return;
+    }
     if (isWall(desiredCellState)) {
         BuildWall(row, col);        
     }

@@ -91,8 +91,7 @@ export function onCellClicked(event){
         event.preventDefault();
         toggleTerritory(row, col);
     }
-
-    if (event.button === 0){
+    else if (event.button === 0){
         isDragging = true;
         const key = `${row}-${col}`;
         visitedCells.add(key);
