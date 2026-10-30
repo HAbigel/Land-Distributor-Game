@@ -4,6 +4,8 @@ import { setup, createBaseGameState, toggleTerritory, toggleWall, board, houseHa
 import { saveLeaderboardResult } from "./leaderboardStorage.js";
 import { CellState } from "./params.js";
 
+const boardElement = document.querySelector("#board-section");
+const timerElement = document.querySelector("#game-timer");
 let visitedCells = new Set();
 let isDragging = false; 
 let toggleToState = null;
@@ -32,24 +34,16 @@ export function onStartNewGame(playerName, level){
 export function onShowLoadGameOptions(){
     switchToSection("#saved-games-section");
     renderSavedGames();
-    const savedGamesContainer = document.querySelector("#saved-games-list");
-    savedGamesContainer.addEventListener("click", event => {
-        const card = event.target.closest("#saved-game");
-        if (!card) {
-            return
-        }
-        if (!savedGamesContainer.contains(card)) {
-            return
-        }
+}
 
-        const savedGames = LoadSavedGames();
-        const index = Number(card.dataset.index);
-        const game = savedGames[index];
-        console.log(game)
-        if (game) {
-            onLoadGame(game);
-        }
-    });
+export function onTryLoadGame(clickedMiniGameCard){
+    const savedGames = LoadSavedGames();
+    const index = Number(clickedMiniGameCard.dataset.index);
+    const game = savedGames[index];
+    console.log(game)
+    if (game) {
+        onLoadGame(game);
+    }
 }
 
 export function onShowRankings(){
@@ -90,7 +84,6 @@ export function onCellClicked(event){
     if (cellElement.classList.contains("house")) {
         return;
     }
-    const boardElement = event.target.closest("#board-section");
     const row = Number(cellElement.dataset.row);
     const col = Number(cellElement.dataset.col);
 
@@ -126,7 +119,6 @@ export function onDraggingCell(event){
         return;
     }
     event.preventDefault();
-    const boardElement = event.target.closest("#board-section");
     const row = Number(cellElement.dataset.row);
     const col = Number(cellElement.dataset.col);
     const key = `${row}-${col}`;
@@ -151,7 +143,6 @@ export function onDraggingStopped(){
 
 export function onTimerTick(){
     incrementElapsedSeconds();
-    const timerElement = document.querySelector("#game-timer");
     timerElement.innerHTML = renderTime(elapsedSeconds);
 }
 

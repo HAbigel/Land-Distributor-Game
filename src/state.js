@@ -1,4 +1,4 @@
-import { CellState } from "./params.js";
+import { CellState, LEVEL_MAPS } from "./params.js";
 import { checkIllegalStates } from "./warnings.js";
 import { getComponents, isWall, isTerritory } from "./boardHelpers.js"
 
@@ -67,7 +67,6 @@ export function getWinnersData(){
 }
 
 export function toggleWall(row, col, desiredCellState){
-    const cell = board[row][col];
     if (isWall(desiredCellState)) {
         BuildWall(row, col);        
     }

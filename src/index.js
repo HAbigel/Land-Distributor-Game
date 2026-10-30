@@ -1,4 +1,4 @@
-import { onStartNewGame, onShowLoadGameOptions, onShowRankings, onShowRules, onReturnToMenu, onCellClicked, onDraggingCell, onDraggingStopped, onSaveGame } from "./events.js";
+import { onStartNewGame, onShowLoadGameOptions, onTryLoadGame, onShowRankings, onShowRules, onReturnToMenu, onCellClicked, onDraggingCell, onDraggingStopped, onSaveGame } from "./events.js";
 
 // MENU-HOME
 const newGameForm = document.querySelector("#new-game-form");
@@ -28,12 +28,24 @@ leaderboardLevelElement.addEventListener("change", onShowRankings);
 // GAME
 const boardElement = document.querySelector("#board-section");
 boardElement.addEventListener("mousedown", onCellClicked);
-boardElement.addEventListener("contextmenu", event => {
-    event.preventDefault();
-});
 boardElement.addEventListener("mouseover", onDraggingCell);
 boardElement.addEventListener("mouseup", onDraggingStopped);
 document.addEventListener("mouseup", onDraggingStopped);
-
+document.addEventListener("contextmenu", event => {
+    event.preventDefault();
+});
+// SAVED GAME
 const saveGameButtonElement = document.querySelector("#save-game-button");
+const savedGamesContainer = document.querySelector("#saved-games-list");
+
 saveGameButtonElement.addEventListener("click", onSaveGame);
+savedGamesContainer.addEventListener("click", event => {
+    const card = event.target.closest("#saved-game");
+    if (!card) {
+        return
+    }
+    if (!savedGamesContainer.contains(card)) {
+        return
+    }
+    onTryLoadGame(card);
+});

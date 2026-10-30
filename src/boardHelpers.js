@@ -31,7 +31,7 @@ export function getComponents(board, condition) {
                 const [row, col] = queue[i];
                 component.push({row, col});
 
-                for (const [neighbourRow, neighbourCol] of getNeighbors(board, row, col)) {
+                for (const [neighbourRow, neighbourCol] of getNeighbours(board, row, col)) {
                     if (
                         !visited[neighbourRow][neighbourCol] &&
                         condition(board[neighbourRow][neighbourCol])
@@ -49,7 +49,7 @@ export function getComponents(board, condition) {
     return components;
 }
 
-function getNeighbors(board, row, col) {
+export function getNeighbours(board, row, col) {
     return DIRECTIONS
         .map(([dr, dc]) => [row + dr, col + dc])
         .filter(([r, c]) => inBounds(board, r, c));

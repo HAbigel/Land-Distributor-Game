@@ -111,6 +111,8 @@ p{
     width: min(82vw, 460px);
     aspect-ratio: 1;
 
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .cell{

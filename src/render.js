@@ -39,9 +39,9 @@ export function renderGame(gameState){
     const timerElement = document.querySelector("#game-timer");
     const boardElement = document.querySelector("#board-section");
 
-    playerNameElement.innerHTML = gameState.playerName;
-    levelNameElement.innerHTML = LEVEL_NAMES[gameState.level];
-    timerElement.innerHTML = renderTime(elapsedSeconds);
+    playerNameElement.textContent = gameState.playerName;
+    levelNameElement.textContent = LEVEL_NAMES[gameState.level];
+    timerElement.textContent = renderTime(elapsedSeconds);
 
     boardElement.style.setProperty(
         "--cols",
@@ -52,7 +52,6 @@ export function renderGame(gameState){
 }
 
 export function renderTime(elapsedSeconds){
-    const timeElement = document.querySelector("#game-timer");
     const minutes = Math.floor(elapsedSeconds / 60);
     const seconds = elapsedSeconds % 60;
     return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
@@ -92,13 +91,13 @@ function renderCell(cell, row, col, houseHabitants, illegalCells) {
 // SAVED GAMES
 export function renderSavedGames() {
     const savedGames = LoadSavedGames();
-    const container = document.querySelector("#saved-games-list");
+    const savedGamesListElement = document.querySelector("#saved-games-list");
 
-    container.innerHTML = "";
+    savedGamesListElement.replaceChildren();
 
     savedGames.forEach((game, index) => {
-        const card = document.createElement("div");
-        card.id = "saved-game";
+        const miniGameCard = document.createElement("div");
+        miniGameCard.id = "saved-game";
 
         const title = document.createElement("h3");
         title.textContent = game.playerName;
@@ -119,10 +118,10 @@ export function renderSavedGames() {
             game.houseHabitants
         );
 
-        card.append(title, levelInfo, timeInfo, miniBoard);
-        card.dataset.index = index;
+        miniGameCard.append(title, levelInfo, timeInfo, miniBoard);
+        miniGameCard.dataset.index = index;
 
-        container.appendChild(card);
+        savedGamesListElement.appendChild(miniGameCard);
     });
 }
 
@@ -131,7 +130,7 @@ export function renderVictory(playerName, level, elapsedSeconds){
     const winnerNameElement = document.querySelector("#victory-player");
     const winnerLevelElement = document.querySelector("#victory-level");
     const winnerTimeElement = document.querySelector("#victory-time");
-    winnerNameElement.innerHTML = playerName;
-    winnerLevelElement.innerHTML = LEVEL_NAMES[level];
-    winnerTimeElement.innerHTML = renderTime(elapsedSeconds);
+    winnerNameElement.textContent = playerName;
+    winnerLevelElement.textContent = LEVEL_NAMES[level];
+    winnerTimeElement.textContent = renderTime(elapsedSeconds);
 }

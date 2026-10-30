@@ -1,5 +1,5 @@
 import { CellState } from "./params.js";
-import { getComponents, isTerritory, isWall } from "./boardHelpers.js";
+import { getComponents, isTerritory, isWall, getNeighbours } from "./boardHelpers.js";
 
 export function checkIllegalStates(board, houseHabitants){
     const rows = board.length;
@@ -24,7 +24,7 @@ export function checkIllegalStates(board, houseHabitants){
             }
             continue;
         }
-        if(hasTooSmallOrTooBigTerritory(block)){
+        if(hasTooSmallTerritory(block, board) || hasTooBigTerritory(block)){
             for (const coordinates of block.cells) {
                 illegalCells[coordinates.row][coordinates.col] = 1;
             }
@@ -54,12 +54,22 @@ function hasWallBlock(board) {
     return affectedCells;
 }
 
-function hasTooSmallOrTooBigTerritory(block){
-    return block.cells.length !== block.houses[0].habitants;
+function hasTooSmallTerritory(block, board){
+    const nonExpandable = block.cells.every(cell =>
+        getNeighbours(board, cell.row, cell.col).every(([r, c]) =>
+            board[r][c] !== CellState.EMPTY
+        )
+    );
+    const tooSmall = block.cells.length < block.houses[0].habitants;
+    return tooSmall && nonExpandable;
+}
+
+function hasTooBigTerritory(block){
+    return block.cells.length > block.houses[0].habitants;
 }
 
 function hasTooManyOrNoHouses(block){
-    return block.houses.length > 1 || block.houses.length < 1;
+    return block.houses.length !== 1;
 }
 
 function housesOfBlocks(territoryBlocks, board, houseHabitants){
