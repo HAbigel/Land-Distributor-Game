@@ -1,5 +1,6 @@
-import { CellState, DIRECTIONS } from "./params.js";
+import { CellState } from "./params.js";
 import { checkIllegalStates } from "./warnings.js";
+import { getComponents, isWall, isTerritory } from "./boardHelpers.js"
 
 export let board = []
 export let houseHabitants = [];
@@ -16,6 +17,33 @@ export function setup(gameState){
     elapsedSeconds = gameState.elapsedSeconds;
 }
 
+export function createBaseGameState(playerName, level) {
+    const { rows, cols, houses } = LEVEL_MAPS[level];
+
+    const board = Array.from(
+        { length: rows },
+        () => Array(cols).fill(CellState.EMPTY)
+    );
+
+    const houseHabitants = Array.from(
+        { length: rows },
+        () => Array(cols).fill(0)
+    );
+
+    for (const house of houses) {
+        board[house.row][house.col] = CellState.HOUSE;
+        houseHabitants[house.row][house.col] = house.habitants;
+    }
+
+    return {
+        board,
+        houseHabitants,
+        playerName,
+        level,
+        elapsedSeconds: 0,
+    };
+}
+
 export function isGameWon() {
     if (board.some(row => row.some(cell => cell === CellState.EMPTY))) {
         return false;
@@ -26,7 +54,7 @@ export function isGameWon() {
         return false;
     }
 
-    const wallBlocks = getComponents(isWall);
+    const wallBlocks = getComponents(board, isWall);
     if (wallBlocks.length > 1) {
         return false;
     }
@@ -58,72 +86,8 @@ export function toggleTerritory(row, col){
     }
 }
 
-export function isWall(cell){
-    return (cell === CellState.WALL)
-}
-
-export function isTerritory(cell){
-    return (cell === CellState.TERRITORY || cell === CellState.HOUSE)
-}
-
 export function incrementElapsedSeconds() {
     elapsedSeconds++;
-}
-
-export function getComponents(condition) {
-    const rows = board.length;
-    const cols = board[0]?.length;
-    const visited = Array.from(
-        { length: rows },
-        () => Array(cols).fill(false)
-    );
-    const components = [];
-
-    for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-            if (visited[r][c] || !condition(board[r][c])) {
-                continue;
-            }
-
-            const component = [];
-            const queue = [[r, c]];
-            visited[r][c] = true;
-
-            for (let i = 0; i < queue.length; i++) {
-                const [row, col] = queue[i];
-                component.push({row, col});
-
-                for (const [neighbourRow, neighbourCol] of getNeighbors(row, col)) {
-                    if (
-                        !visited[neighbourRow][neighbourCol] &&
-                        condition(board[neighbourRow][neighbourCol])
-                    ) {
-                        visited[neighbourRow][neighbourCol] = true;
-                        queue.push([neighbourRow, neighbourCol]);
-                    }
-                }
-            }
-
-            components.push(component);
-        }
-    }
-
-    return components;
-}
-
-function getNeighbors(row, col) {
-    return DIRECTIONS
-        .map(([dr, dc]) => [row + dr, col + dc])
-        .filter(([r, c]) => inBounds(board, r, c));
-}
-
-function inBounds(board, row, col) {
-    return (
-        row >= 0 &&
-        row < board.length &&
-        col >= 0 &&
-        col < board[0].length
-    );
 }
 
 function BuildWall(row, col){

@@ -1,7 +1,7 @@
-import { loadLeaderboard } from "./leaderboard.js";
+import { loadLeaderboard } from "./leaderboardStorage.js";
 import { CellState, LEVEL_NAMES } from "./params.js";
 import { elapsedSeconds } from "./state.js";
-import { LoadSavedGames } from "./game.js";
+import { LoadSavedGames } from "./gameStorage.js";
 import { checkIllegalStates } from "./warnings.js";
 
 // SECTIONS

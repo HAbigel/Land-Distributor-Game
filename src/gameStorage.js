@@ -1,4 +1,4 @@
-import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
+import { CellState, LEVEL_MAPS } from "./params.js";
 import { board, houseHabitants, playerName, level, elapsedSeconds } from "./state.js";
 
 export function createBaseGameState(playerName, level) {

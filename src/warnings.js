@@ -1,5 +1,5 @@
 import { CellState } from "./params.js";
-import { getComponents, isTerritory, isWall } from "./state.js";
+import { getComponents, isTerritory, isWall } from "./boardHelpers.js";
 
 export function checkIllegalStates(board, houseHabitants){
     const rows = board.length;
@@ -15,7 +15,7 @@ export function checkIllegalStates(board, houseHabitants){
         illegalCells[coordinates.row][coordinates.col] = 1;
     }
 
-    const territoryBlocks = getComponents(isTerritory);
+    const territoryBlocks = getComponents(board, isTerritory);
     const blocksWithHouses = housesOfBlocks(territoryBlocks, board, houseHabitants)
     for (const block of blocksWithHouses) {
         if(hasTooManyOrNoHouses(block)){

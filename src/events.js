@@ -1,9 +1,8 @@
 import { renderLeaderboard, switchToSection, renderGame, renderBoard, renderTime, renderSavedGames, renderVictory } from "./render.js"
-import { createBaseGameState, SaveGame, LoadSavedGames } from "./game.js";
-import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, elapsedSeconds, isGameWon, getWinnersData, playerName, level } from "./state.js";
-import { saveLeaderboardResult } from "./leaderboard.js";
+import { SaveGame, LoadSavedGames } from "./gameStorage.js";
+import { setup, createBaseGameState, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, elapsedSeconds, isGameWon, getWinnersData } from "./state.js";
+import { saveLeaderboardResult } from "./leaderboardStorage.js";
 import { CellState } from "./params.js";
-// import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
 
 let visitedCells = new Set();
 let isDragging = false; 
