@@ -1,10 +1,12 @@
 /* #region General */
-:root{
-    --color-background:#202a25;
+:root {
+    --color-background: #202a25;
     --color-base: #f3e5c0;
     --color-primary: #3b0a0a;
-    --color-secondary: #e6c766; /*#d4af37;*/
-    --color-accent: #b8912e; /*#8b6914*/
+    --color-secondary: #e6c766;
+    /*#d4af37;*/
+    --color-accent: #b8912e;
+    /*#8b6914*/
     --color-territory: #2F4B26;
     --color-wall: #8C8A93;
 }
@@ -13,7 +15,7 @@
     display: none !important;
 }
 
-body{
+body {
     background-color: var(--color-background);
     font-family: "Palatino Linotype", "Book Antiqua", serif;
     display: flex;
@@ -52,7 +54,7 @@ h3 {
     text-shadow: 1px 1px 1px var(--color-secondary);
 }
 
-#main-menu section{
+#main-menu section {
     max-width: 900px;
     margin: 30px auto;
     padding: 30px;
@@ -67,7 +69,7 @@ h3 {
 button {
     background: linear-gradient(var(--color-secondary), var(--color-accent));
     color: var(--color-primary);
-    border: 2px solid  var(--color-accent);
+    border: 2px solid var(--color-accent);
     border-radius: 6px;
     font-family: "Palatino Linotype", serif;
     font-weight: bold;
@@ -88,7 +90,7 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
-p{
+p {
     text-align: justify;
 }
 
@@ -109,26 +111,27 @@ p{
 
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     width: min(82vw, 460px);
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1;
 
     user-select: none;
     -webkit-user-select: none;
 }
 
-.cell{
+.cell {
     display: flex;
     font-size: 1.5rem;
     align-items: center;
     justify-content: center;
     text-align: center;
     width: 100%;
-    height: 100%;
-    min-width: 50px;
-    min-height: 50px;
+    aspect-ratio: 1 / 1;
+    min-width: 40px;
+    min-height: 40px;
     box-sizing: border-box;
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
+    border: 2px solid transparent;
 }
 
 .cell:hover {
@@ -138,25 +141,27 @@ p{
 }
 
 .cell.empty {
-  background-color: var(--color-background);
-  box-shadow: inset 0 0 8px rgba(92, 61, 30, 0.5);
-  cursor: default;
+    background-color: var(--color-background);
+    box-shadow: inset 0 0 8px rgba(92, 61, 30, 0.5);
+    cursor: default;
 }
 
 .cell.territory {
-  background-color: var(--color-territory);
+    background-color: var(--color-territory);
 }
 
-.cell.house{
-  color: var(--color-background);
-  background-image: url("images/HOUSE.png");
+.cell.house {
+    color: var(--color-background);
+    background-image: url("images/HOUSE.png");
+    border: 2px solid transparent;
 }
 
 .cell.wall {
-  background-color: var(--color-wall);
+    background-color: var(--color-wall);
 }
 
-.cell.warning{
+.cell.warning {
+    z-index: 10;
     border: 2px solid rgba(255, 0, 0, 0.5);
 }
 
@@ -182,7 +187,7 @@ p{
     display: grid;
     width: 100%;
     aspect-ratio: 1;
-    
+
 }
 
 .mini-board .cell {
@@ -204,17 +209,16 @@ p{
     box-shadow: none;
     border: none;
 }
+
 /* #endregion SAVED GAMES */
 
 /*--------------------------------------------------------------------------------*/
 /* #region HOME MENU */
-#menu-home{
+#menu-home {
     grid-template-columns: 1fr 1fr;
     gap: 25px;
 }
 
-
-/* Separate form and navigation boxes */
 #menu-home form,
 #menu-home nav {
     display: flex;
@@ -255,14 +259,11 @@ p{
 
 
 /* FORM */
-
-/* Form layout */
 #new-game-form {
     color: var(--color-base);
 }
 
-/* Player name label */
-#new-game-form > div {
+#new-game-form>div {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -274,7 +275,6 @@ p{
     font-weight: bold;
 }
 
-/* Text input */
 #player-name {
     padding: 11px 12px;
     background: var(--color-base);
@@ -291,7 +291,6 @@ p{
     box-shadow: 0 0 8px var(--color-accent);
 }
 
-/* Difficulty box */
 #new-game-form fieldset {
     display: flex;
     flex-direction: column;
@@ -305,7 +304,6 @@ p{
     padding: 0 8px;
 }
 
-/* Difficulty options */
 #new-game-form fieldset label {
     display: flex;
     align-items: center;
@@ -314,23 +312,21 @@ p{
     cursor: pointer;
 }
 
-/* Custom gold radio buttons */
 #new-game-form input[type="radio"] {
-    accent-color: var(--color-secondary); 
+    accent-color: var(--color-secondary);
     cursor: pointer;
     width: 16px;
     height: 16px;
 }
 
-/* Start button spacing */
 #new-game-form button {
     margin-top: 5px;
 }
+
 /* #endregion HOME MENU */
 /*--------------------------------------------------------------------------------*/
 /* #region LEADERBOARD */
 
-/* Leaderboard panel */
 #leaderboard-section {
     max-width: 650px;
     margin: 30px auto;
@@ -343,7 +339,6 @@ p{
     box-shadow: 0 8px 20px #0005;
 }
 
-/* Difficulty label and selector */
 #leaderboard-section label {
     display: block;
     margin-bottom: 8px;
@@ -369,7 +364,6 @@ p{
     outline-offset: 3px;
 }
 
-/* Ranking list */
 #leaderboard-list {
     margin: 0;
     padding-left: 42px;
@@ -379,7 +373,6 @@ p{
     overflow: hidden;
 }
 
-/* Individual entries */
 #leaderboard-list li {
     padding: 13px 12px;
     color: var(--color-primary);
@@ -396,7 +389,6 @@ p{
     background: var(--color-base);
 }
 
-/* Gold ranking numbers */
 #leaderboard-list li::marker {
     color: var(--color-accent);
     font-weight: bold;
@@ -417,8 +409,7 @@ p{
 /* #endregion LEADERBOARD */
 /*--------------------------------------------------------------------------------*/
 /* #region GAME */
-/* Game header layout */
-#game-screen > header {
+#game-screen>header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -428,27 +419,25 @@ p{
     border-bottom: 3px solid var(--color-secondary);
 }
 
-/* Compact, bold metadata */
-#game-screen > header > div {
+#game-screen>header>div {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 20px;
 }
 
-#game-screen > header p {
+#game-screen>header p {
     margin: 0;
     color: var(--color-base);
     font-size: 0.95rem;
     font-weight: 600;
 }
 
-#game-screen > header strong,
+#game-screen>header strong,
 #game-timer {
     color: var(--color-secondary);
     font-weight: 800;
 }
 
-/* Controls in the top-right corner */
 #game-screen .game-actions {
     display: flex;
     justify-content: flex-end;
@@ -457,14 +446,12 @@ p{
     margin-left: auto;
 }
 
-/* Royal buttons */
 #game-screen .game-actions button {
     padding: 10px 15px;
 }
 
-/* Responsive layout */
 @media (max-width: 650px) {
-    #game-screen > header {
+    #game-screen>header {
         flex-direction: column;
     }
 
@@ -474,10 +461,10 @@ p{
         justify-content: flex-start;
     }
 }
+
 /* #endregion GAME */
 /*--------------------------------------------------------------------------------*/
 /* #region WINNING */
-/* Victory screen */
 #victory-screen {
     max-width: 650px;
     max-height: 700px;
@@ -492,7 +479,6 @@ p{
     box-shadow: 0 10px 25px #0005;
 }
 
-/* Victory heading */
 #victory-screen h2 {
     margin: 0 0 30px;
     color: var(--color-primary);
@@ -500,7 +486,6 @@ p{
     text-shadow: 1px 1px 1px var(--color-secondary);
 }
 
-/* Results layout */
 #victory-screen dl {
     display: grid;
     grid-template-columns: 1fr 1.3fr;
@@ -512,7 +497,6 @@ p{
     overflow: hidden;
 }
 
-/* Result labels */
 #victory-screen dt {
     padding: 14px 16px;
     background: var(--color-primary);
@@ -521,7 +505,6 @@ p{
     border-bottom: 1px solid var(--color-accent);
 }
 
-/* Result values */
 #victory-screen dd {
     margin: 0;
     padding: 14px 16px;
@@ -532,24 +515,20 @@ p{
     border-bottom: 1px solid var(--color-secondary);
 }
 
-/* Remove bottom borders on final row */
 #victory-screen dt:nth-last-of-type(1),
 #victory-screen dd:last-of-type {
     border-bottom: none;
 }
 
-/* Return to menu button */
 #victory-menu-button {
     padding: 13px 24px;
     font-size: 1rem;
 }
 
-/* Hover effect */
 #victory-menu-button:hover {
     border-color: var(--color-primary);
 }
 
-/* Keyboard accessibility */
 #victory-menu-button:focus-visible {
     outline: 3px solid var(--color-primary);
     outline-offset: 4px;
@@ -585,7 +564,7 @@ p{
 
 /*--------------------------------------------------------------------------------*/
 /* #region FOOTER */
-body > footer {
+body>footer {
     margin-top: 40px;
     margin-top: auto;
     padding: 20px;
@@ -598,10 +577,11 @@ body > footer {
     box-shadow: 0 -4px 12px #0002;
 }
 
-body > footer p {
+body>footer p {
     margin: 0;
     font-weight: bold;
     text-shadow: 1px 1px 2px #000;
 }
+
 /* #endregion FOOTER */
 /*--------------------------------------------------------------------------------*/

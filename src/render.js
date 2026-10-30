@@ -103,10 +103,10 @@ export function renderSavedGames() {
         title.textContent = game.playerName;
 
         const levelInfo = document.createElement("p");
-        levelInfo.textContent = `Difficulty: ${LEVEL_NAMES[game.level]}`;
+        levelInfo.textContent = `Szint: ${LEVEL_NAMES[game.level]}`;
 
         const timeInfo = document.createElement("p");
-        timeInfo.textContent = `Time: ${renderTime(game.elapsedSeconds)}`;
+        timeInfo.textContent = `Idő: ${renderTime(game.elapsedSeconds)}`;
 
         const miniBoard = document.createElement("div");
         miniBoard.classList.add("mini-board");

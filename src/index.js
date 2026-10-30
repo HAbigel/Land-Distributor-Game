@@ -34,6 +34,7 @@ document.addEventListener("mouseup", onDraggingStopped);
 document.addEventListener("contextmenu", event => {
     event.preventDefault();
 });
+
 // SAVED GAME
 const saveGameButtonElement = document.querySelector("#save-game-button");
 const savedGamesContainer = document.querySelector("#saved-games-list");
