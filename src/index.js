@@ -1,4 +1,4 @@
-import { onStartNewGame, onShowLoadGameOptions, onShowRankings, onShowRules, onReturnToMenu, onCellClicked, onSaveGame } from "./events.js";
+import { onStartNewGame, onShowLoadGameOptions, onShowRankings, onShowRules, onReturnToMenu, onCellClicked, onDraggingCell, onDraggingStopped, onSaveGame } from "./events.js";
 
 // MENU-HOME
 const newGameForm = document.querySelector("#new-game-form");
@@ -31,6 +31,9 @@ boardElement.addEventListener("mousedown", onCellClicked);
 boardElement.addEventListener("contextmenu", event => {
     event.preventDefault();
 });
+boardElement.addEventListener("mouseover", onDraggingCell);
+boardElement.addEventListener("mouseup", onDraggingStopped);
+document.addEventListener("mouseup", onDraggingStopped);
 
 const saveGameButtonElement = document.querySelector("#save-game-button");
 saveGameButtonElement.addEventListener("click", onSaveGame);

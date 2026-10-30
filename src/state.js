@@ -38,13 +38,13 @@ export function getWinnersData(){
     return {playerName, level, elapsedSeconds}
 }
 
-export function toggleWall(row, col){
+export function toggleWall(row, col, desiredCellState){
     const cell = board[row][col];
-    if (isWall(cell)) {
-        DestroyWall(row, col);
+    if (isWall(desiredCellState)) {
+        BuildWall(row, col);        
     }
     else{
-        BuildWall(row, col);
+        DestroyWall(row, col);
     }
 }
 

@@ -2,9 +2,12 @@ import { renderLeaderboard, switchToSection, renderGame, renderBoard, renderTime
 import { createBaseGameState, SaveGame, LoadSavedGames } from "./game.js";
 import { setup, toggleTerritory, toggleWall, board, houseHabitants, incrementElapsedSeconds, elapsedSeconds, isGameWon, getWinnersData, playerName, level } from "./state.js";
 import { saveLeaderboardResult } from "./leaderboard.js";
+import { CellState } from "./params.js";
 // import { CellState, LEVEL_NAMES, LEVEL_MAPS } from "./params.js";
 
-
+let visitedCells = new Set();
+let isDragging = false; 
+let toggleToState = null;
 let timer = null;
 
 export function startTimer(){
@@ -98,7 +101,11 @@ export function onCellClicked(event){
     }
 
     if (event.button === 0){
-        toggleWall(row, col);
+        isDragging = true;
+        const key = `${row}-${col}`;
+        visitedCells.add(key);
+        toggleToState = board[row][col] === CellState.WALL ? CellState.EMPTY : CellState.WALL;
+        toggleWall(row, col, toggleToState);
     }
     
     boardElement.innerHTML = renderBoard(board, houseHabitants);
@@ -106,6 +113,41 @@ export function onCellClicked(event){
     if (gameWon){
         OnGameWon();
     }
+}
+
+export function onDraggingCell(event){
+    if (!isDragging ) {
+        return;
+    }
+    if(!event.target.closest("div.cell")) { 
+        return ;
+    }
+    const cellElement = event.target.closest("div.cell");
+    if (cellElement.classList.contains("house")) {
+        return;
+    }
+    event.preventDefault();
+    const boardElement = event.target.closest("#board-section");
+    const row = Number(cellElement.dataset.row);
+    const col = Number(cellElement.dataset.col);
+    const key = `${row}-${col}`;
+    if (visitedCells.has(key)) {
+        return;
+    }
+    visitedCells.add(key);
+    toggleWall(row, col, toggleToState);
+    
+    boardElement.innerHTML = renderBoard(board, houseHabitants);
+    const gameWon = isGameWon();
+    if (gameWon){
+        OnGameWon();
+    }
+}
+
+export function onDraggingStopped(){
+    isDragging = false;
+    visitedCells.clear(); 
+    toggleToState = null; 
 }
 
 export function onTimerTick(){
